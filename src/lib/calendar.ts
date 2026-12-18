@@ -174,3 +174,40 @@ export function layoutWeek(days: DayKey[], items: CalendarItem[], maxLanes: numb
 
   return { days, items: placed.filter((p) => p.lane < visibleLanes), hidden, overflowLane: visibleLanes };
 }
+
+/* ───────────── 날짜별 목록(바텀 시트) ───────────── */
+
+/** 해당 날짜에 걸친 일정 (시작일 → 긴 일정 순) */
+export function itemsOnDay(items: CalendarItem[], day: DayKey): CalendarItem[] {
+  return items
+    .filter((it) => it.start <= day && day <= it.end)
+    .sort((a, b) => a.start.localeCompare(b.start) || b.end.localeCompare(a.end));
+}
+
+/** '12월 18일', withYear면 '2027년 1월 2일' */
+const monthDay = (key: DayKey, withYear = false) => {
+  const [y, m, d] = key.split("-").map(Number);
+  return withYear ? `${y}년 ${m}월 ${d}일` : `${m}월 ${d}일`;
+};
+
+const yearOf = (key: DayKey) => key.slice(0, 4);
+
+/**
+ * '12월 18일 금요일' — 올해가 아니면 '2027년 1월 2일 토요일'
+ * @param thisYear 기준 연도(YYYY). 생략하면 한국 시간 기준 올해
+ */
+export function dayTitle(key: DayKey, thisYear = yearOf(todayKey())): string {
+  return `${monthDay(key, yearOf(key) !== thisYear)} ${WEEKDAY_LABELS[fromKey(key).getUTCDay()]}요일`;
+}
+
+/**
+ * '12월 7일 → 12월 18일' 또는 '12월 18일'
+ * - 올해가 아닌 날짜에는 연도를 붙입니다: '2027년 1월 2일', '2027년 1월 2일 → 1월 5일'
+ * - 해를 넘기는 기간은 종료일에 연도: '12월 28일 → 2027년 1월 2일'
+ * @param thisYear 기준 연도(YYYY). 생략하면 한국 시간 기준 올해
+ */
+export function dateRangeLabel(start: DayKey, end: DayKey, thisYear = yearOf(todayKey())): string {
+  const from = monthDay(start, yearOf(start) !== thisYear);
+  if (start === end) return from;
+  return `${from} → ${monthDay(end, yearOf(end) !== yearOf(start))}`;
+}

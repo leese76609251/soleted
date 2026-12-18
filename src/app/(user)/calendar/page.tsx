@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Icon } from "@/components/icons/Icon";
 import { CalendarTopbar } from "@/components/user/calendar/CalendarTopbar";
+import { MobileCalendar } from "@/components/user/calendar/MobileCalendar";
 import { MonthGrid } from "@/components/user/calendar/MonthGrid";
 import {
   monthWeeks,
@@ -15,8 +15,8 @@ export const metadata: Metadata = { title: "캘린더" };
 /**
  * 월간 캘린더
  * - ?month=YYYY-MM 으로 보이는 달을 정합니다(없으면 이번 달).
- * - md 이상: 주 7일 그리드, 상단 바·그리드 최대 너비 max-w-5xl(1024px, 가운데 정렬)
- * - md 미만: 주 5일(월~금) 그리드 + 새 일정 FAB
+ * - md 이상: 주 7일 그리드, 상단 바·그리드 최대 너비 max-w-7xl(1280px, 가운데 정렬)
+ * - md 미만: 주 5일(월~금) 그리드 + 날짜 바텀 시트 + 새 일정 FAB
  */
 export default async function CalendarPage({
   searchParams,
@@ -33,7 +33,7 @@ export default async function CalendarPage({
 
   return (
     <div className="md:px-6 lg:px-9">
-      <div className="mx-auto w-full max-w-5xl">
+      <div className="mx-auto w-full max-w-7xl">
         <CalendarTopbar month={month} todayMonth={todayMonth} />
 
         <MonthGrid
@@ -44,23 +44,13 @@ export default async function CalendarPage({
           today={today}
           className="hidden pb-6 md:block"
         />
-        <MonthGrid
-          variant="mobile"
+        <MobileCalendar
+          key={`${month.year}-${month.month}`}
           month={month}
           weeks={weeks}
           items={items}
           today={today}
-          className="pb-24 md:hidden"
         />
-
-        {/* 모바일 새 일정 (Figma: FAB) — TODO(2단계): 새 일정 화면 연결 */}
-        <button
-          type="button"
-          aria-label="새 일정"
-          className="fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] grid size-14 place-items-center rounded-full bg-bg-accent text-icon-on-accent shadow-lg transition-colors hover:bg-bg-accent-hover md:hidden"
-        >
-          <Icon name="add" size={24} />
-        </button>
       </div>
     </div>
   );

@@ -72,8 +72,56 @@
     color-scheme: light;
   }
 
+  /* 모달(드로어 등)이 열려 있으면 뒤 페이지 스크롤을 막습니다. */
+  html:has(dialog:modal) {
+    overflow: hidden;
+  }
+
   body {
     background-color: var(--color-bg-default);
     color: var(--color-text-default);
+  }
+}
+
+/*
+ * 스크롤 가장자리 그라디언트 (ScrollFade 컴포넌트에서 사용)
+ * - 스크롤바 숨김, data-fade-top / data-fade-bottom이 있을 때 그쪽 2rem을 투명→불투명 마스크로 가림
+ * - @property로 등록해 그라디언트가 부드럽게 나타나고 사라집니다.
+ */
+@property --fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@utility scroll-fade {
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 var(--fade-top),
+    #000 calc(100% - var(--fade-bottom)),
+    transparent
+  );
+  transition:
+    --fade-top 150ms ease-out,
+    --fade-bottom 150ms ease-out;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &[data-fade-top] {
+    --fade-top: 2rem;
+  }
+
+  &[data-fade-bottom] {
+    --fade-bottom: 2rem;
   }
 }

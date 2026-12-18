@@ -1,7 +1,7 @@
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { IconButtonLink } from "@/components/ui/IconButton";
 import { Segmented } from "@/components/ui/Segmented";
-import { MobileMenuButton } from "@/components/user/MobileMenuButton";
+import { MobileMenuButton } from "@/components/user/MobileNav";
 import { formatYearMonth, shiftMonth, yearMonthLabel, type YearMonth } from "@/lib/calendar";
 
 /**

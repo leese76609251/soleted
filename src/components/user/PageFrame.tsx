@@ -1,4 +1,4 @@
-import { MobileMenuButton } from "./MobileMenuButton";
+import { MobileMenuButton } from "./MobileNav";
 
 /**
  * 일반 페이지 틀 (전용 상단 바가 없는 화면용)

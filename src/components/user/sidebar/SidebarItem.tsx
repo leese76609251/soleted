@@ -7,13 +7,17 @@ import { cn } from "@/lib/cn";
  * Figma: Sidebar Item (15:52)
  * - level top: 아이콘 + 글자 / nested: 왼쪽 36px 들여쓰기(문서)
  * - selected: 회색 배경 + 진한 글자(Medium) + aria-current
+ * - size: md 32px(PC) / lg 40px(모바일 드로어, 터치 영역 확보)
  * - href가 있으면 링크, 없으면 버튼으로 렌더링합니다.
  */
+export type SidebarItemSize = "md" | "lg";
+
 type SidebarItemProps = {
   label: string;
   icon?: IconName;
   href?: string;
   level?: "top" | "nested";
+  size?: SidebarItemSize;
   selected?: boolean;
   /** 강조 항목(새로 만들기): 주홍 글자·아이콘 */
   accent?: boolean;
@@ -27,13 +31,15 @@ export function SidebarItem({
   icon,
   href,
   level = "top",
+  size = "md",
   selected = false,
   accent = false,
   trailing,
   onClick,
 }: SidebarItemProps) {
   const cls = cn(
-    "flex h-8 w-full items-center gap-2 rounded-md py-1.5 pr-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-accent",
+    "flex w-full items-center gap-2 rounded-md py-1.5 pr-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-accent",
+    size === "md" ? "h-8" : "h-10",
     level === "top" ? "pl-2" : "pl-9",
     selected
       ? "bg-bg-hover font-medium text-text-primary"
@@ -60,9 +66,19 @@ export function SidebarItem({
 }
 
 /** Figma: Section Header (15:54) — 섹션 이름 + 추가 버튼 */
-export function SectionHeader({ id, label, addLabel }: { id: string; label: string; addLabel: string }) {
+export function SectionHeader({
+  id,
+  label,
+  addLabel,
+  size = "md",
+}: {
+  id: string;
+  label: string;
+  addLabel: string;
+  size?: SidebarItemSize;
+}) {
   return (
-    <div className="flex h-6 items-center gap-2 px-2 py-1">
+    <div className={cn("flex items-center gap-2 px-2 py-1", size === "md" ? "h-6" : "h-8")}>
       <h2 id={id} className="min-w-0 flex-1 truncate text-xs font-medium text-text-tertiary">
         {label}
       </h2>
