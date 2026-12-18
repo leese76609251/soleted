@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/*
+ * 디자인 토큰 — Figma 'soleted' 변수와 1:1 대응
+ * - 색상: Figma Color 컬렉션 코드 구문(var(--color-*))과 같은 이름
+ *   예) bg-bg-default, text-text-secondary, border-border-default, text-icon-muted
+ * - 간격·모서리·글자 크기: Tailwind 기본 스케일을 그대로 사용 (Figma Spacing/Radius/Typography와 동일 값)
+ * - 그림자: shadow-xs, shadow-lg는 Tailwind 기본값, 나머지는 아래 사용자 정의
+ */
+@theme {
+  /* 기본 팔레트 대신 프로젝트 팔레트만 사용합니다. */
+  --color-*: initial;
+
+  /* Primitives */
+  --color-mono-0: #ffffff;
+  --color-mono-50: #f7f7f5;
+  --color-mono-100: #f1f1ef;
+  --color-mono-150: #efefed;
+  --color-mono-200: #e9e9e7;
+  --color-mono-300: #d9d9d6;
+  --color-mono-400: #a5a4a0;
+  --color-mono-600: #787774;
+  --color-mono-800: #37352f;
+  --color-mono-900: #191918;
+  --color-vermilion-50: #fdece6;
+  --color-vermilion-500: #f34a21;
+  --color-vermilion-600: #d13a14;
+  --color-vermilion-700: #c2380f;
+
+  /* Semantic — background */
+  --color-bg-default: var(--color-mono-0);
+  --color-bg-subtle: var(--color-mono-50);
+  --color-bg-muted: var(--color-mono-100);
+  --color-bg-hover: var(--color-mono-150);
+  --color-bg-inactive: var(--color-mono-300);
+  --color-bg-strong: var(--color-mono-800);
+  --color-bg-accent: var(--color-vermilion-500);
+  --color-bg-accent-hover: var(--color-vermilion-600);
+  --color-bg-accent-subtle: var(--color-vermilion-50);
+
+  /* Semantic — text */
+  --color-text-primary: var(--color-mono-900);
+  --color-text-default: var(--color-mono-800);
+  --color-text-secondary: var(--color-mono-600);
+  --color-text-tertiary: var(--color-mono-400);
+  --color-text-accent: var(--color-vermilion-700);
+  --color-text-brand: var(--color-vermilion-500);
+  --color-text-on-accent: var(--color-mono-0);
+
+  /* Semantic — border */
+  --color-border-default: var(--color-mono-200);
+  --color-border-accent: var(--color-vermilion-500);
+
+  /* Semantic — icon */
+  --color-icon-default: var(--color-mono-600);
+  --color-icon-muted: var(--color-mono-400);
+  --color-icon-strong: var(--color-mono-900);
+  --color-icon-accent: var(--color-vermilion-500);
+  --color-icon-on-accent: var(--color-mono-0);
+
+  /* Typography — Noto Sans KR (next/font 변수) */
+  --font-sans: var(--font-noto-sans-kr), ui-sans-serif, system-ui, sans-serif;
+
+  /* Shadows — Figma Effect styles */
+  --shadow-side-peek: -8px 0 32px 0 rgb(0 0 0 / 0.1);
+  --shadow-bottom-sheet: 0 -8px 32px 0 rgb(0 0 0 / 0.1);
+  --shadow-drawer: 8px 0 32px 0 rgb(0 0 0 / 0.1);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-bg-default);
+    color: var(--color-text-default);
+  }
+}
