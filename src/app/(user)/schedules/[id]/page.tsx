@@ -1,11 +1,14 @@
 import { Suspense } from "react";
+import { PageFrame } from "@/components/user/PageFrame";
 
 // 일정 상세 (전체 페이지). params는 런타임 값이므로 Suspense 안에서 읽습니다(Cache Components).
 export default function SchedulePage({ params }: PageProps<"/schedules/[id]">) {
   return (
-    <Suspense fallback={<p className="text-sm text-text-tertiary">불러오는 중…</p>}>
-      <ScheduleDetail params={params} />
-    </Suspense>
+    <PageFrame>
+      <Suspense fallback={<p className="text-sm text-text-tertiary">불러오는 중…</p>}>
+        <ScheduleDetail params={params} />
+      </Suspense>
+    </PageFrame>
   );
 }
 
